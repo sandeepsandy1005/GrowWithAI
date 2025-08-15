@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    Vertical Systems — Premium AI Agency Landing Page
+    Single self-contained HTML file with inline CSS/JS.
+    No external libraries, no external images.
+
+    Author: ChatGPT (GPT-5 Thinking)
+    Date: 2025-08-15
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vertical Systems — Full‑stack AI systems for real‑world outcomes</title>
+  <meta name="description" content="Vertical Systems builds full‑stack AI: systems, apps, voice, chatbots, workflow automations, and consulting that deliver measurable outcomes." />
+  <meta property="og:title" content="Vertical Systems — AI, Apps, Automations" />
+  <meta property="og:description" content="Full‑stack AI systems for real‑world outcomes. Book a strategy call." />
+  <meta property="og:type" content="website" />
+  <!-- Data‑URL gradient placeholder for social cards (not all crawlers support data URIs, but remains self‑contained) -->
+  <meta property="og:image" content="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%230b0f14'/><stop offset='50%' stop-color='%230f172a'/><stop offset='100%' stop-color='%233b82f6'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><text x='60' y='360' fill='white' font-family='Inter,system-ui' font-size='80' font-weight='700'>Vertical Systems</text><text x='60' y='440' fill='%23a5b4fc' font-family='Inter,system-ui' font-size='36'>Full‑stack AI systems for real‑world outcomes</text></svg>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0f14" />
+  <!-- Inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3e%3cdefs%3e%3clinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3e%3cstop stop-color='%2322d3ee'/%3e%3cstop offset='1' stop-color='%23db2777'/%3e%3c/linearGradient%3e%3c/defs%3e%3ccircle cx='32' cy='32' r='30' fill='%230b0f14'/%3e%3cpath d='M18 42 L32 14 L46 42' fill='none' stroke='url(%23a)' stroke-width='4' stroke-linecap='round'/%3e%3ccircle cx='32' cy='42' r='3' fill='%23fff'/%3e%3c/svg%3e" />
+
+  <style>
+    :root {
+      /* Color System */
+      --ink-900: #0b0f14; /* base */
+      --ink-800: #0f172a; /* deeper */
+      --ink-700: #111827; /* accents */
+      --cyan: #22d3ee; /* neon cyan */
+      --magenta: #db2777; /* neon magenta */
+      --blue: #3b82f6; /* electric blue */
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.12);
+      --text-100: #e5e7eb;
+      --text-200: #cbd5e1;
+      --text-300: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+
+      /* Themes (dark ⇄ darker) */
+      --bg: var(--ink-900);
+      --bg-elev: rgba(12, 17, 26, 0.6);
+      --border: rgba(255,255,255,0.08);
+
+      /* Grid & Spacing */
+      --container: 1200px;
+      --gutter: 24px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow-1: 0 10px 30px rgba(0,0,0,0.35);
+      --shadow-2: 0 30px 80px rgba(0,0,0,0.45);
+
+      /* Type scale (fluid) */
+      --fs-xxl: clamp(2.2rem, 2.2rem + 2vw, 4.2rem);
+      --fs-xl: clamp(1.6rem, 1.4rem + 1.4vw, 2.6rem);
+      --fs-lg: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem);
+      --fs-md: clamp(1rem, 0.95rem + 0.3vw, 1.1rem);
+      --fs-sm: 0.95rem;
+
+      /* Motion */
+      --dur-1: 220ms;
+      --dur-2: 420ms;
+      --dur-3: 900ms;
+      --easing: cubic-bezier(.2,.65,.2,1);
+
+      /* ROI defaults */
+      --roi-reduction: 0.4; /* 40% time reduction default */
+
+      /* Z-index */
+      --z-header: 50;
+      --z-cursor: 60;
+      --z-modal: 80;
+    }
+
+    [data-theme="darker"] {
+      --bg: var(--ink-800);
+      --bg-elev: rgba(10, 15, 22, 0.7);
+    }
+
+    /* Base */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      letter-spacing: 0.01em;
+      color: var(--text-100);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,.18), transparent 60%),
+                  radial-gradient(1000px 800px at 110% 10%, rgba(219,39,119,.10), transparent 60%),
+                  var(--bg);
+      background-attachment: fixed;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container { width: min(100% - 2*var(--gutter), var(--container)); margin-inline: auto; }
+
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.1; letter-spacing: -0.01em; }
+    h1 { font-size: var(--fs-xxl); font-weight: 800; }
+    h2 { font-size: var(--fs-xl); font-weight: 800; }
+    h3 { font-size: 1.35rem; font-weight: 700; }
+    p { margin: 0 0 14px; color: var(--text-200); font-size: var(--fs-md); }
+    .muted { color: var(--text-300); }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+    }
+
+    .btn {
+      --btn-bg: linear-gradient(90deg, var(--blue), var(--cyan));
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 14px 20px; border-radius: 999px; cursor: pointer;
+      font-weight: 700; letter-spacing: .02em; position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform var(--dur-1) var(--easing), box-shadow var(--dur-1) var(--easing), background var(--dur-2) var(--easing);
+      background: var(--btn-bg); color: #0b0f14;
+      will-change: transform;
+    }
+    .btn.secondary { --btn-bg: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.05)); color: var(--text-100); }
+    .btn:hover { box-shadow: 0 12px 30px rgba(34, 211, 238, 0.2); }
+    .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .chip { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; border:1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text-200); font-size:.9rem; }
+
+    /* Header */
+    header.site-header { position: sticky; top: 0; z-index: var(--z-header); backdrop-filter: blur(12px); background: rgba(11,15,20,0.6); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .02em; }
+    .brand svg { width: 28px; height:28px; flex: 0 0 auto; }
+    .nav a { color: var(--text-200); text-decoration: none; font-size: var(--fs-sm); }
+    .nav a:hover { color: #fff; }
+    .nav .links { display: flex; gap: 20px; align-items:center; }
+
+    /* Progress bar */
+    .progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); transform-origin: 0 50%; transform: scaleX(0); z-index: calc(var(--z-header) + 1); }
+
+    /* Hero */
+    .hero { position: relative; padding: 84px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: center; }
+    .hero-left { grid-column: span 7; }
+    .hero-right { grid-column: span 5; position: relative; min-height: 420px; }
+    canvas#ai-map { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--radius-lg); }
+
+    .headline { background: linear-gradient(90deg, #fff, #a5b4fc, #67e8f9, #fff); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .headline.shimmer { animation: shimmer 3.2s linear 1; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: 0 0; } }
+
+    .trust { margin-top: 36px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; opacity:.9; }
+    .trust .logo-chip { display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--border); border-radius:999px; background: rgba(255,255,255,0.03); }
+    .logo-chip svg { width: 84px; height: 18px; opacity: .8; }
+
+    /* Capabilities */
+    section { padding: 80px 0; position: relative; }
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
+
+    .cards { grid-column: 1 / -1; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--gutter); }
+    @media (max-width: 1024px) { .cards { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 700px)  { .cards { grid-template-columns: 1fr; } .hero-left { grid-column: 1 / -1; } .hero-right { grid-column: 1 / -1; order: -1; min-height: 300px; } }
+
+    .card { position: relative; padding: 20px; border:1px solid var(--border); border-radius: var(--radius); background: var(--glass); box-shadow: var(--shadow-1); transform-style: preserve-3d; transition: transform var(--dur-2) var(--easing), box-shadow var(--dur-2) var(--easing), border-color var(--dur-1) var(--easing); }
+    .card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+    .card .edge { position:absolute; inset:-1px; border-radius: inherit; pointer-events: none; background: linear-gradient(120deg, transparent 0%, rgba(34,211,238,.25) 40%, rgba(219,39,119,.25) 60%, transparent 100%); opacity: 0; transition: opacity var(--dur-1) var(--easing); }
+    .card:hover .edge { opacity: 1; }
+    .card .icon { width: 40px; height: 40px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.35), transparent 60%), radial-gradient(circle at 70% 70%, rgba(219,39,119,.35), transparent 60%); display:grid; place-items:center; border:1px solid var(--border); box-shadow: inset 0 0 30px rgba(34,211,238,.08); }
+    .card h3 { margin-top: 12px; }
+    .card .benefit { font-size: var(--fs-md); color: var(--text-200); }
+    .card .toggle { margin-top: 12px; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+    .card details { margin-top: 12px; }
+    .card details > summary { list-style: none; cursor: pointer; color: var(--cyan); }
+    .card details[open] .diagram { margin-top: 12px; }
+
+    /* Case Studies */
+    .carousel { position: relative; overflow: hidden; border-radius: var(--radius-lg); border:1px solid var(--border); }
+    .carousel-track { display:flex; transition: transform var(--dur-2) var(--easing); will-change: transform; }
+    .case { min-width: 100%; padding: 24px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); }
+    .kpi { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background: rgba(34,211,238,.12); color:#e6fbff; border:1px solid rgba(34,211,238,.25); font-weight:700; }
+    .carousel .nav { position:absolute; inset: 0; display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+    .carousel .arrow { pointer-events: auto; width:42px; height:42px; display:grid; place-items:center; border-radius:999px; background: rgba(0,0,0,.35); border:1px solid var(--border); cursor:pointer; margin: 0 8px; }
+
+    /* Process timeline */
+    .timeline { display:grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter); position: relative; }
+    .timeline::before { content:""; position:absolute; left:0; right:0; top: 28px; height: 2px; background: linear-gradient(90deg, rgba(34,211,238,.4), rgba(219,39,119,.4)); }
+    .step { position:relative; padding-top: 40px; }
+    .step .dot { position:absolute; top: 18px; left: 50%; transform: translate(-50%,0); width: 20px; height: 20px; border-radius:50%; background: radial-gradient(circle at 30% 30%, var(--cyan), transparent 70%); border:1px solid var(--border); box-shadow: 0 0 0 6px rgba(34,211,238,.1); }
+    .step .body { background: var(--glass); border:1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .step .body button { margin-top: 8px; }
+
+    /* ROI Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity var(--dur-2) var(--easing); z-index: var(--z-modal); }
+    .modal-backdrop.active { opacity: 1; pointer-events: auto; }
+    .modal { position: fixed; inset: 10% auto auto 50%; transform: translateX(-50%) scale(.98); width: min(560px, 96vw); background: var(--bg-elev); border:1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: 20px; opacity: 0; transition: transform var(--dur-2) var(--easing), opacity var(--dur-2) var(--easing); z-index: calc(var(--z-modal) + 1); }
+    .modal.active { opacity: 1; transform: translateX(-50%) scale(1); }
+    .modal header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 12px; }
+    .modal .inputs { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal .inputs label { display:grid; gap:6px; font-size: .95rem; }
+    .modal .inputs input { padding: 10px 12px; border-radius: 10px; border:1px solid var(--border); background: rgba(255,255,255,.04); color: #fff; }
+    .modal .result { margin-top: 14px; display:flex; align-items:center; gap:12px; }
+
+    /* Testimonials */
+    .testimonials { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+    @media (max-width: 900px) { .testimonials { grid-template-columns: 1fr; } }
+    .testimonial { padding: 18px; border:1px solid var(--border); background: var(--glass); border-radius: var(--radius); position:relative; overflow:hidden; }
+    .stars { display:inline-flex; gap:4px; }
+    .sig { margin-top: 12px; height: 22px; background: linear-gradient(90deg, rgba(34,211,238,.4), rgba(219,39,119,.4)); -webkit-mask: linear-gradient(90deg, black 50%, transparent 50%) 0 0 / 12px 100%; mask: linear-gradient(90deg, black 50%, transparent 50%) 0 0 / 12px 100%; animation: dash var(--dur-3) linear infinite; opacity:.6; }
+    @keyframes dash { to { -webkit-mask-position: 12px 0; mask-position: 12px 0; } }
+
+    /* Pricing */
+    .pricing { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+    @media (max-width: 900px) { .pricing { grid-template-columns: 1fr; } }
+    .plan { padding: 22px; background: var(--glass); border:1px solid var(--border); border-radius: var(--radius-lg); position:relative; }
+    .plan .price { font-size: 2rem; font-weight: 800; }
+    .plan details { margin-top: 10px; }
+
+    /* CTA band */
+    .cta-band { padding: 50px 0; background: linear-gradient(90deg, rgba(59,130,246,.17), rgba(219,39,119,.15)); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .cta-band .row { display:flex; gap: 20px; align-items:center; justify-content:space-between; flex-wrap: wrap; }
+
+    /* Footer */
+    footer { padding: 40px 0 80px; border-top:1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .footer-grid { display:grid; grid-template-columns: repeat(5, 1fr); gap: var(--gutter); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    .footer h4 { margin-bottom: 10px; }
+    .social { display:flex; gap: 12px; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-3) var(--easing), transform var(--dur-3) var(--easing); }
+    .reveal-active { opacity: 1 !important; transform: translateY(0) !important; }
+
+    /* Cursor glow */
+    .cursor-glow { position: fixed; pointer-events: none; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at center, rgba(34,211,238,0.22), rgba(219,39,119,0.14) 40%, transparent 70%); transform: translate(-50%, -50%); mix-blend-mode: screen; z-index: var(--z-cursor); opacity: .6; }
+    @media (prefers-reduced-motion: reduce) { .cursor-glow { display:none; } .btn, .card { transition: none !important; } }
+
+    /* Tooltips */
+    [data-tooltip] { position: relative; }
+    [data-tooltip]:hover::after { content: attr(data-tooltip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: rgba(0,0,0,.8); color:#fff; padding: 6px 10px; border-radius:8px; font-size: .8rem; white-space: nowrap; pointer-events: none; }
+
+    /* Command palette */
+    .cmdk { position: fixed; inset: 10% auto auto 50%; transform: translateX(-50%) scale(.98); width: min(640px, 96vw); background: var(--bg-elev); border:1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-2); padding: 10px; opacity: 0; pointer-events: none; transition: transform var(--dur-2) var(--easing), opacity var(--dur-2) var(--easing); z-index: calc(var(--z-modal) + 1); }
+    .cmdk.active { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); }
+    .cmdk input { width: 100%; padding: 12px 14px; border-radius: 10px; border:1px solid var(--border); background: rgba(255,255,255,.04); color: #fff; }
+    .cmdk .results { margin-top: 8px; max-height: 260px; overflow: auto; }
+    .cmdk .results button { width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border:1px solid transparent; background: transparent; color: var(--text-100); }
+    .cmdk .results button:hover, .cmdk .results button:focus { background: rgba(255,255,255,.06); border-color: var(--border); }
+
+    /* Scroll-to-top */
+    .to-top { position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; border-radius:50%; display:grid; place-items:center; background: rgba(255,255,255,0.05); border:1px solid var(--border); cursor:pointer; box-shadow: var(--shadow-1); }
+    .to-top svg { transform: rotate(-90deg); }
+    .to-top .arrow { position:absolute; pointer-events:none; }
+    .hidden { display:none !important; }
+
+    /* Utility */
+    .center { text-align: center; }
+    .mt-2 { margin-top: 12px; } .mt-3 { margin-top: 18px; } .mt-4 { margin-top: 24px; } .mt-6 { margin-top: 36px; }
+    .row { display:flex; gap: 12px; flex-wrap: wrap; align-items:center; }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header" aria-label="Site header">
+    <div class="container nav">
+      <div class="brand" aria-label="Vertical Systems brand">
+        <!-- Inline logo icon -->
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--cyan)"/>
+              <stop offset="100%" stop-color="var(--magenta)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="url(#lg)" stroke-width="2"/>
+          <path d="M18 44 L32 16 L46 44" fill="none" stroke="url(#lg)" stroke-linecap="round" stroke-width="4"/>
+          <circle cx="32" cy="44" r="3" fill="white"/>
+        </svg>
+        <span id="brandName">Vertical Systems</span>
+      </div>
+      <nav class="links" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#cases">Outcomes</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <button class="chip" id="themeToggle" data-tooltip="Dark ⇄ Darker" aria-label="Toggle theme">Theme</button>
+        <a href="#cta" class="btn" data-magnetic>Book a Strategy Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-left reveal">
+          <div class="chip">Full‑stack • AI Systems • Automations</div>
+          <h1 class="headline mt-3" id="headline">Full‑stack AI systems for real‑world outcomes</h1>
+          <p class="mt-3">We design, build, and deploy production AI — from strategy to shipping. Voice assistants, chatbots, workflow automations, and custom apps that move KPIs, not just demos.</p>
+          <div class="row mt-4">
+            <a href="#cta" class="btn" data-magnetic aria-label="Book a strategy call">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="#0b0f14" stroke-width="2" stroke-linecap="round"/></svg>
+              Book a Strategy Call
+            </a>
+            <a href="#cases" class="btn secondary" data-magnetic aria-label="See case studies">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/></svg>
+              See Case Studies
+            </a>
+          </div>
+          <div class="trust" aria-label="Trusted by">
+            <span class="muted">Trusted by</span>
+            <span class="logo-chip" aria-hidden="true"> 
+              <!-- Placeholder logotype -->
+              <svg viewBox="0 0 120 24"><rect x="0" y="2" width="120" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="12" y="17" fill="rgba(255,255,255,.55)" font-family="system-ui,Inter" font-size="12">Acme Health</text></svg>
+            </span>
+            <span class="logo-chip" aria-hidden="true">
+              <svg viewBox="0 0 120 24"><rect x="0" y="2" width="120" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="12" y="17" fill="rgba(255,255,255,.55)" font-family="system-ui,Inter" font-size="12">Finova Bank</text></svg>
+            </span>
+            <span class="logo-chip" aria-hidden="true">
+              <svg viewBox="0 0 120 24"><rect x="0" y="2" width="120" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="12" y="17" fill="rgba(255,255,255,.55)" font-family="system-ui,Inter" font-size="12">GovLab</text></svg>
+            </span>
+            <span class="logo-chip" aria-hidden="true">
+              <svg viewBox="0 0 120 24"><rect x="0" y="2" width="120" height="20" rx="10" fill="rgba(255,255,255,.08)"/><text x="12" y="17" fill="rgba(255,255,255,.55)" font-family="system-ui,Inter" font-size="12">RetailIQ</text></svg>
+            </span>
+          </div>
+        </div>
+        <div class="hero-right reveal">
+          <canvas id="ai-map" aria-label="Animated AI systems map" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="container reveal" id="why-us">
+      <div class="grid">
+        <div class="cards" style="grid-template-columns: repeat(3, minmax(0,1fr));">
+          <div class="card" data-tooltip="We scope fast, ship faster.">
+            <div class="edge"></div>
+            <div class="icon"> 
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M3 12h18M3 6h12M3 18h8" stroke="#67e8f9" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Time‑to‑value</h3>
+            <p class="benefit">Launch meaningful wins in weeks, not quarters — by focusing on measurable KPI shifts.</p>
+          </div>
+          <div class="card" data-tooltip="Enterprise‑grade from day one.">
+            <div class="edge"></div>
+            <div class="icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z" stroke="#a78bfa" fill="none" stroke-width="2"/>
+                <path d="M9 12l3 3 5-5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Security posture</h3>
+            <p class="benefit">Least privilege, auditability, data minimization, and model risk management built in.</p>
+          </div>
+          <div class="card" data-tooltip="We own outcomes, not hours.">
+            <div class="edge"></div>
+            <div class="icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M4 12a8 8 0 1016 0 8 8 0 00-16 0z" fill="none" stroke="#f472b6" stroke-width="2"/>
+                <path d="M8 12h4l3 3" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Measurable outcomes</h3>
+            <p class="benefit">Every engagement maps to a before→after: handle time, CSAT, accuracy, throughput, cost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities" class="container reveal" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">Capabilities</h2>
+      <p class="muted mt-2">Six ways we ship real value. Click “See details” to expand.</p>
+      <div class="cards mt-4">
+        <!-- Card Template x6 -->
+        <div class="card tilt" tabindex="0">
+          <div class="edge"></div>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="#67e8f9" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>AI Systems</h3>
+          <p class="benefit">End‑to‑end orchestrations, retrieval, guardrails, observability.</p>
+          <details>
+            <summary>See details</summary>
+            <ul>
+              <li>RAG, tool use, evaluation, and fallbacks</li>
+              <li>PII scrubbing, prompt injection defenses</li>
+              <li>Metrics: accuracy, latency, cost, safety</li>
+            </ul>
+            <svg class="diagram" viewBox="0 0 240 80" width="100%" height="80" aria-hidden="true">
+              <defs>
+                <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+              </defs>
+              <rect x="8" y="20" width="60" height="40" rx="8" fill="rgba(255,255,255,.05)" stroke="url(#d1)"/>
+              <rect x="88" y="20" width="60" height="40" rx="8" fill="rgba(255,255,255,.05)" stroke="url(#d1)"/>
+              <rect x="168" y="20" width="60" height="40" rx="8" fill="rgba(255,255,255,.05)" stroke="url(#d1)"/>
+              <path d="M68 40h20M148 40h20" stroke="#67e8f9" stroke-width="2"/>
+            </svg>
+          </details>
+        </div>
+
+        <div class="card tilt" tabindex="0">
+          <div class="edge"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 5h16v10H4z" stroke="#a78bfa" fill="none" stroke-width="2"/><path d="M8 19h8" stroke="#22d3ee" stroke-width="2"/></svg></div>
+          <h3>Full‑stack Applications</h3>
+          <p class="benefit">From prototype to production, web and mobile.</p>
+          <details>
+            <summary>See details</summary>
+            <ul>
+              <li>Design systems, a11y, performance budgets</li>
+              <li>API design, data modeling, CI/CD</li>
+              <li>Monitoring, rollback, SLOs</li>
+            </ul>
+            <svg class="diagram" viewBox="0 0 240 80" width="100%" height="80"><circle cx="50" cy="40" r="18" stroke="#22d3ee" fill="none"/><rect x="90" y="22" width="40" height="36" rx="6" stroke="#db2777" fill="none"/><path d="M130 40h50" stroke="#67e8f9"/></svg>
+          </details>
+        </div>
+
+        <div class="card tilt" tabindex="0">
+          <div class="edge"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12a7 7 0 0014 0V7l-4 2-6-3-4 3v3z" stroke="#22d3ee" fill="none" stroke-width="2"/></svg></div>
+          <h3>AI Voice Assistants</h3>
+          <p class="benefit">Low‑latency conversational IVR and agent assist.</p>
+          <details>
+            <summary>See details</summary>
+            <ul>
+              <li>Streaming ASR/TTS, barge‑in, handoff</li>
+              <li>Call summaries & dispositioning</li>
+              <li>PCI/PHI redaction, consent flows</li>
+            </ul>
+            <svg class="diagram" viewBox="0 0 240 80" width="100%" height="80"><path d="M40 40a10 10 0 0020 0V20" stroke="#22d3ee" stroke-width="3" fill="none"/><path d="M120 20v40M140 26v28M100 28v24" stroke="#db2777"/></svg>
+          </details>
+        </div>
+
+        <div class="card tilt" tabindex="0">
+          <div class="edge"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="6" width="18" height="12" rx="3" stroke="#22d3ee" fill="none" stroke-width="2"/><path d="M7 12h10" stroke="#a78bfa" stroke-width="2"/></svg></div>
+          <h3>Chatbots</h3>
+          <p class="benefit">High‑accuracy, on‑brand assistants with guardrails.</p>
+          <details>
+            <summary>See details</summary>
+            <ul>
+              <li>Evaluator‑in‑the‑loop, drift detection</li>
+              <li>Secure retrieval, policy compliance</li>
+              <li>Analytics: intent, deflection, CX</li>
+            </ul>
+            <svg class="diagram" viewBox="0 0 240 80" width="100%" height="80"><rect x="20" y="20" width="60" height="40" rx="8" stroke="#22d3ee" fill="none"/><path d="M80 40h80" stroke="#67e8f9"/><circle cx="180" cy="40" r="16" stroke="#db2777" fill="none"/></svg>
+          </details>
+        </div>
+
+        <div class="card tilt" tabindex="0">
+          <div class="edge"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 18l6-6 4 4 6-6" stroke="#22d3ee" stroke-width="2" fill="none"/><path d="M4 6h16" stroke="#a78bfa" stroke-width="2"/></svg></div>
+          <h3>Workflow Automations</h3>
+          <p class="benefit">Integrate systems to remove swivel‑chair tasks.</p>
+          <details>
+            <summary>See details</summary>
+            <ul>
+              <li>Human‑in‑the‑loop approvals</li>
+              <li>Audit logs, retries, idempotency</li>
+              <li>ROI: throughput ↑, cycle time ↓</li>
+            </ul>
+            <svg class="diagram" viewBox="0 0 240 80" width="100%" height="80"><path d="M20 40h60M80 40l10-8v16zM90 40h60M150 40l10-8v16z" stroke="#22d3ee" stroke-width="2"/></svg>
+          </details>
+        </div>
+
+        <div class="card tilt" tabindex="0">
+          <div class="edge"></div>
+          <div class="icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20l4-4h10a2 2 0 002-2V6a2 2 0 00-2-2H8a2 2 0 00-2 2v10z" stroke="#22d3ee" fill="none" stroke-width="2"/><path d="M8 8h8M8 12h6" stroke="#a78bfa" stroke-width="2"/></svg></div>
+          <h3>Consulting & Training</h3>
+          <p class="benefit">Strategy, governance, and capability upskilling.</p>
+          <details>
+            <summary>See details</summary>
+            <ul>
+              <li>Operating model, roles, and runbooks</li>
+              <li>Risk & compliance, model governance</li>
+              <li>Team enablement workshops</li>
+            </ul>
+            <svg class="diagram" viewBox="0 0 240 80" width="100%" height="80"><rect x="30" y="25" width="60" height="30" rx="6" stroke="#db2777" fill="none"/><path d="M90 40h40" stroke="#67e8f9"/><rect x="132" y="30" width="24" height="20" rx="4" stroke="#22d3ee" fill="none"/></svg>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section id="cases" class="container reveal" aria-labelledby="cases-title">
+      <div class="row" style="justify-content: space-between; align-items: end;">
+        <div>
+          <h2 id="cases-title">Outcomes / Case Studies</h2>
+          <p class="muted mt-2">Proof over promises. Swipe on mobile.</p>
+        </div>
+        <button class="chip" id="openRoi" data-magnetic>Estimate ROI</button>
+      </div>
+
+      <div class="carousel mt-3" id="carousel" aria-roledescription="carousel">
+        <div class="carousel-track" id="carouselTrack">
+          <article class="case" aria-label="Contact center automation">
+            <div class="kpi">↓ 65% handle time</div>
+            <h3 class="mt-3">Contact Center — Voice + Agent Assist</h3>
+            <ul>
+              <li>Problem: long AHT and inconsistent notes.</li>
+              <li>Solution: AI voice triage + live agent assist + auto‑summary.</li>
+              <li>Metric: AHT down 65%, CSAT up 14%.</li>
+            </ul>
+          </article>
+          <article class="case" aria-label="Claims automation">
+            <div class="kpi">↑ 3.2× throughput</div>
+            <h3 class="mt-3">Insurance — Claims Intake RPA</h3>
+            <ul>
+              <li>Problem: manual re‑keying across 4 systems.</li>
+              <li>Solution: secure RAG + automation with human‑approve.</li>
+              <li>Metric: 3.2× throughput, errors down 72%.</li>
+            </ul>
+          </article>
+          <article class="case" aria-label="E‑commerce chatbot">
+            <div class="kpi">→ 38% deflection</div>
+            <h3 class="mt-3">Retail — L2 Chatbot with Guardrails</h3>
+            <ul>
+              <li>Problem: ticket backlog & SLA breaches.</li>
+              <li>Solution: policy‑aware bot + secure retrieval.</li>
+              <li>Metric: 38% deflection, SLA hits ↑.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="nav" aria-hidden="false">
+          <button class="arrow" id="prev" aria-label="Previous slide"> 
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="arrow" id="next" aria-label="Next slide"> 
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="container reveal" aria-labelledby="process-title">
+      <h2 id="process-title">Process</h2>
+      <p class="muted mt-2">Discovery → Design → Build → Deploy → Iterate.</p>
+      <div class="timeline mt-4">
+        <div class="step">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="body">
+            <h3>Discovery</h3>
+            <p>Map pains to measurable KPIs. Prioritize smallest bets with biggest wins.</p>
+            <button class="chip" data-step="0">Read more</button>
+            <p class="more hidden">Stakeholder workshops, data audit, success metrics, and constraints.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="body">
+            <h3>Design</h3>
+            <p>Prototype flows, guardrails, retrieval, and runbooks.</p>
+            <button class="chip" data-step="1">Read more</button>
+            <p class="more hidden">UX maps, system diagrams, threat modeling, and evaluation plans.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="body">
+            <h3>Build</h3>
+            <p>Ship in weekly increments with observability.</p>
+            <button class="chip" data-step="2">Read more</button>
+            <p class="more hidden">CI/CD, test harnesses, tracing, and cost/perf dashboards.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="body">
+            <h3>Deploy</h3>
+            <p>Phased rollout with guardrails and human review.</p>
+            <button class="chip" data-step="3">Read more</button>
+            <p class="more hidden">Canaries, policy gates, audit logs, and rollback plans.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="body">
+            <h3>Iterate</h3>
+            <p>Evaluate, improve, and scale what works.</p>
+            <button class="chip" data-step="4">Read more</button>
+            <p class="more hidden">Continuous evals, feedback loops, and expansion across use cases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container reveal" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title">Testimonials</h2>
+      <div class="testimonials mt-3">
+        <div class="testimonial">
+          <div class="stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+          </div>
+          <p class="mt-2">“They cut our handle time by more than half in 8 weeks — while improving CSAT.”</p>
+          <p class="muted">VP Customer Experience</p>
+          <div class="sig" aria-hidden="true"></div>
+        </div>
+        <div class="testimonial">
+          <div class="stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+          </div>
+          <p class="mt-2">“Security and governance were first‑class. Our risk team became fans.”</p>
+          <p class="muted">Head of Risk & Compliance</p>
+          <div class="sig" aria-hidden="true"></div>
+        </div>
+        <div class="testimonial">
+          <div class="stars" aria-label="5 stars">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l3 6 6 .8-4.5 4 1.3 6.2L12 17l-5.8 3 1.3-6.2L3 9.8 9 9z" fill="#fde047"/></svg>
+          </div>
+          <p class="mt-2">“They’re outcome‑obsessed. We saw ROI in the first quarter.”</p>
+          <p class="muted">CTO, Retail</p>
+          <div class="sig" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="container reveal" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Pricing / Engagement</h2>
+      <div class="pricing mt-3">
+        <div class="plan">
+          <h3>Starter</h3>
+          <p class="muted">Pilot a single high‑impact use case.</p>
+          <div class="price mt-2">$15k–$35k</div>
+          <details class="mt-2" open>
+            <summary>What’s included</summary>
+            <ul>
+              <li>Discovery & KPI mapping</li>
+              <li>Prototype → pilot launch</li>
+              <li>Security & compliance review</li>
+            </ul>
+          </details>
+          <a href="#cta" class="btn mt-3" data-magnetic>Book Call</a>
+        </div>
+        <div class="plan" style="border-color: rgba(34,211,238,.35); box-shadow: 0 20px 60px rgba(34,211,238,.1);">
+          <h3>Growth</h3>
+          <p class="muted">Scale to multiple teams or channels.</p>
+          <div class="price mt-2">$40k–$90k</div>
+          <details class="mt-2" open>
+            <summary>What’s included</summary>
+            <ul>
+              <li>2–3 use cases in parallel</li>
+              <li>Observability & evaluation suite</li>
+              <li>Runbooks & training</li>
+            </ul>
+          </details>
+          <a href="#cta" class="btn mt-3" data-magnetic>Book Call</a>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <p class="muted">Org‑wide enablement & governance.</p>
+          <div class="price mt-2">$100k+</div>
+          <details class="mt-2" open>
+            <summary>What’s included</summary>
+            <ul>
+              <li>Platform, policies, and governance</li>
+              <li>Integrations, SSO, auditability</li>
+              <li>PMO + change management</li>
+            </ul>
+          </details>
+          <a href="#cta" class="btn mt-3" data-magnetic>Book Call</a>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div id="faq" class="mt-6">
+        <h3>FAQ</h3>
+        <details class="mt-2" open>
+          <summary>How fast can we launch?</summary>
+          <p>Most pilots ship within 4–8 weeks depending on data access and approvals.</p>
+        </details>
+        <details class="mt-2">
+          <summary>How do you handle security?</summary>
+          <p>Least privilege, encrypted stores, policy gates, and audit trails. We align to your controls.</p>
+        </details>
+        <details class="mt-2">
+          <summary>Can you work with our stack?</summary>
+          <p>Yes. We integrate with common clouds, data sources, and identity providers.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section id="cta" class="cta-band reveal">
+      <div class="container row">
+        <h2>Ready to move a KPI, not just run a demo?</h2>
+        <div class="row">
+          <a href="#" class="btn" data-magnetic aria-label="Book a strategy call">Book Call</a>
+          <a href="#" class="btn secondary" id="downloadOnePager" data-magnetic aria-label="Download one‑pager">Download One‑Pager</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why-us">Why us</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Engagement</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#capabilities">AI Systems</a></li>
+          <li><a href="#capabilities">Applications</a></li>
+          <li><a href="#capabilities">Voice & Chat</a></li>
+          <li><a href="#capabilities">Automations</a></li>
+          <li><a href="#capabilities">Consulting</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#cases">Case Studies</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">One‑Pager</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">DPA</a></li>
+        </ul>
+      </div>
+      <div class="footer">
+        <h4>Contact</h4>
+        <p>hello@vertical.systems</p>
+        <div class="social mt-2">
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3a2 2 0 110 4 2 2 0 010-4zm1 6H3v12h2V9zm4 0H7v12h2v-7c0-1.7 2-1.8 2 0v7h2v-8c0-4-4.5-3.9-5 0V9z" fill="#9ca3af"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M22 5.9c-.7.3-1.4.5-2.1.6.8-.5 1.4-1.2 1.7-2.1-.8.5-1.6.9-2.5 1.1A3.6 3.6 0 0012 8.3c0 .3 0 .6.1.9A10.2 10.2 0 013 5.2a3.6 3.6 0 001.1 4.8c-.6 0-1.2-.2-1.7-.5 0 1.7 1.2 3.2 2.8 3.5-.5.1-1 .2-1.5.1.4 1.4 1.8 2.4 3.4 2.4A7.2 7.2 0 012 18.6 10.1 10.1 0 007.5 20c6 0 9.4-5 9.4-9.4v-.4c.7-.5 1.3-1.2 1.8-2z" fill="#9ca3af"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROI MODAL -->
+  <div class="modal-backdrop" id="roiBackdrop" aria-hidden="true"></div>
+  <div class="modal" id="roiModal" role="dialog" aria-modal="true" aria-labelledby="roiTitle" aria-describedby="roiDesc">
+    <header>
+      <h3 id="roiTitle">ROI Estimator</h3>
+      <button class="chip" id="closeRoi" aria-label="Close">Close</button>
+    </header>
+    <p id="roiDesc" class="muted">Estimate monthly savings from automation. We assume a default 40% handle‑time reduction (editable in code).
+    </p>
+    <div class="inputs mt-2">
+      <label>Monthly Volume<input id="roiVol" type="number" inputmode="numeric" placeholder="e.g., 5000"/></label>
+      <label>Avg Handle Time (min)<input id="roiAht" type="number" inputmode="decimal" placeholder="e.g., 8"/></label>
+      <label>Hourly Cost ($)<input id="roiRate" type="number" inputmode="decimal" placeholder="e.g., 28"/></label>
+      <label>Reduction (%)<input id="roiRed" type="number" inputmode="decimal" placeholder="e.g., 40"/></label>
+    </div>
+    <div class="result mt-3">
+      <div class="kpi" aria-live="polite" aria-atomic="true"><span id="roiOut">$0</span> / month</div>
+      <button class="btn secondary" id="roiCalc">Compute</button>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input type="text" id="cmdkInput" placeholder="Jump to… (type a section)" aria-label="Command input" />
+    <div class="results" id="cmdkResults"></div>
+  </div>
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Scroll To Top -->
+  <button class="to-top hidden" id="toTop" aria-label="Scroll to top">
+    <svg viewBox="0 0 36 36" width="42" height="42" aria-hidden="true">
+      <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4" />
+      <circle id="progressRing" cx="18" cy="18" r="16" fill="none" stroke="url(#ringGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100" />
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+      </defs>
+    </svg>
+    <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8l-6 6h12z" fill="#fff"/></svg>
+  </button>
+
+  <!-- JSON‑LD Schema -->
+  <script type="application/ld+json" id="orgSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Vertical Systems",
+    "url": "https://vertical.systems/",
+    "logo": "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3e%3ccircle cx='32' cy='32' r='30' fill='%230b0f14'/%3e%3cpath d='M18 44 L32 16 L46 44' fill='none' stroke='%2322d3ee' stroke-width='4'/%3e%3ccircle cx='32' cy='44' r='3' fill='%23fff'/%3e%3c/svg%3e",
+    "sameAs": ["https://www.linkedin.com/", "https://twitter.com/"],
+    "contactPoint": [{"@type": "ContactPoint", "email": "hello@vertical.systems", "contactType": "sales"}]
+  }
+  </script>
+  <script type="application/ld+json" id="faqSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "How fast can we launc
